@@ -33,3 +33,6 @@ Thumbs.db
 
 # Log files
 *.log
+
+# Customer datasets
+data/*.csv
