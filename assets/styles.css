@@ -1,0 +1,217 @@
+
+/* ========================================
+   SegmentIQ - Global Design System
+   ======================================== */
+
+:root {
+    --navy: #0F172A;
+    --blue: #2563EB;
+    --teal: #0D9488;
+    --background: #F1F5F9;
+    --white: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+    --radius: 12px;
+}
+
+/* Main application */
+
+.stApp {
+    background-color: var(--background);
+}
+
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    max-width: 1500px;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: var(--navy);
+}
+
+/* Brand identity */
+
+.brand-name {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    color: #94A3B8;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+/* Sidebar navigation buttons */
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    text-align: left;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: background-color 0.2s ease;
+}
+
+/* Inactive navigation button */
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-secondary"] {
+    background-color: transparent;
+    color: #CBD5E1;
+    border: 1px solid transparent;
+}
+
+/* Inactive navigation hover */
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-secondary"]:hover {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    border-color: #334155;
+}
+
+/* Active navigation button */
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-primary"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+}
+
+/* Active navigation hover */
+
+[data-testid="stSidebar"]
+button[data-testid="stBaseButton-primary"]:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #FFFFFF;
+}
+
+/* System status */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #CBD5E1;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22C55E;
+}
+
+/* Page headings */
+
+.page-title {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.page-description {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary);
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Content cards */
+
+.info-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.info-card h3 {
+    color: var(--text-primary);
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.info-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+/* Data tables */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* Charts */
+
+[data-testid="stPlotlyChart"] {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+
+/* Footer */
+
+.app-footer {
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+}

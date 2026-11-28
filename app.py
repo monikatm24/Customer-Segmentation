@@ -1,55 +1,74 @@
 
 import streamlit as st
-import pandas as pd
-import numpy as np
-import sklearn
-import matplotlib
-import seaborn as sns
-import plotly
-import joblib
-import pytest
 
-# Configure the application
-st.set_page_config(
-    page_title="SegmentIQ",
-    page_icon="📊",
-    layout="wide"
+from src.ui_components import load_css, render_footer
+from src.navigation import render_sidebar
+
+from views import (
+    dashboard,
+    dataset,
+    eda,
+    training,
+    segmentation,
+    prediction,
+    business,
+    reports
 )
 
-# Application heading
-st.title("SegmentIQ")
-st.subheader("Customer Intelligence and Analytics")
 
-st.success("Application environment is working successfully!")
+# ========================================
+# Application configuration
+# ========================================
 
-st.markdown("---")
+st.set_page_config(
+    page_title="SegmentIQ | Customer Intelligence",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
-st.header("Environment Verification")
 
-# Installed library versions
-libraries = {
-    "Streamlit": st.__version__,
-    "Pandas": pd.__version__,
-    "NumPy": np.__version__,
-    "Scikit-learn": sklearn.__version__,
-    "Matplotlib": matplotlib.__version__,
-    "Seaborn": sns.__version__,
-    "Plotly": plotly.__version__,
-    "Joblib": joblib.__version__,
-    "Pytest": pytest.__version__
+# ========================================
+# Page routing
+# ========================================
+
+PAGE_ROUTES = {
+    "Dashboard": dashboard.render,
+    "Dataset Management": dataset.render,
+    "Exploratory Data Analysis": eda.render,
+    "Model Training": training.render,
+    "Customer Segmentation": segmentation.render,
+    "Customer Prediction": prediction.render,
+    "Business Intelligence": business.render,
+    "Reports & Export": reports.render
 }
 
-# Create a table of installed libraries
-library_df = pd.DataFrame({
-    "Library": list(libraries.keys()),
-    "Version": list(libraries.values()),
-    "Status": ["Ready"] * len(libraries)
-})
 
-st.dataframe(library_df, hide_index=True)
+# ========================================
+# Main application
+# ========================================
 
-st.markdown("---")
+def main():
 
-st.info(
-    "Customer Segmentation Using K-Means Clustering"
-)
+    load_css()
+
+    selected_page = render_sidebar()
+
+    page_function = PAGE_ROUTES.get(
+        selected_page,
+        dashboard.render
+    )
+
+    page_function()
+
+    render_footer()
+
+
+# ========================================
+# Application entry point
+# ========================================
+
+if __name__ == "__main__":
+
+    main()
+
