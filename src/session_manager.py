@@ -6,8 +6,11 @@ from src.data_loader import (
 )
 
 
+# ========================================
+# Initialize application session
+# ========================================
+
 def initialize_session():
-    """Initialize shared application state."""
 
     defaults = {
         "raw_dataset": None,
@@ -16,9 +19,10 @@ def initialize_session():
         "dataset_metadata": None,
         "validation_report": None,
         "cleaning_report": None,
-        "selected_features": (
-            DEFAULT_CLUSTERING_FEATURES.copy()
-        ),
+
+        "selected_features":
+            DEFAULT_CLUSTERING_FEATURES.copy(),
+
         "trained_model": None,
         "model_results": None,
         "segmented_dataset": None
@@ -27,16 +31,46 @@ def initialize_session():
     for key, value in defaults.items():
 
         if key not in st.session_state:
+
             st.session_state[key] = value
 
 
+# ========================================
+# Reset model state
+# ========================================
+
 def reset_model_state():
-    """Invalidate model results when data changes."""
 
     st.session_state.trained_model = None
+
     st.session_state.model_results = None
+
     st.session_state.segmented_dataset = None
 
+
+# ========================================
+# Reset EDA state
+# ========================================
+
+def reset_eda_state():
+
+    keys = [
+        "eda_dataset_signature",
+        "eda_applied_filters",
+        "eda_gender_widget",
+        "eda_age_widget",
+        "eda_income_widget",
+        "eda_spending_widget"
+    ]
+
+    for key in keys:
+
+        st.session_state.pop(key, None)
+
+
+# ========================================
+# Save active dataset
+# ========================================
 
 def save_dataset(
     raw_df,
@@ -46,7 +80,6 @@ def save_dataset(
     validation_report,
     cleaning_report
 ):
-    """Store the successfully processed dataset."""
 
     initialize_session()
 
@@ -74,20 +107,27 @@ def save_dataset(
 
     reset_model_state()
 
+    reset_eda_state()
+
+
+# ========================================
+# Check dataset availability
+# ========================================
 
 def has_dataset():
-    """Check whether a dataset is available."""
 
     initialize_session()
 
     return (
-        st.session_state.cleaned_dataset
-        is not None
+        st.session_state.cleaned_dataset is not None
     )
 
 
+# ========================================
+# Clear active dataset
+# ========================================
+
 def clear_dataset():
-    """Remove the active dataset and model results."""
 
     initialize_session()
 
@@ -101,6 +141,7 @@ def clear_dataset():
     ]
 
     for key in keys:
+
         st.session_state[key] = None
 
     st.session_state.selected_features = (
@@ -108,3 +149,5 @@ def clear_dataset():
     )
 
     reset_model_state()
+
+    reset_eda_state()
