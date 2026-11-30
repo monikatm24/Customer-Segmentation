@@ -20,6 +20,12 @@ from src.business_visualizations import (
 
 from views.segmentation import get_active_segmentation
 
+from src.performance_cache import (
+    build_cache_signature,
+    get_session_cached_result
+)
+
+
 
 def render_chart(result, chart_name):
 
@@ -432,9 +438,17 @@ def render():
 
         with st.spinner("Analyzing customer segments..."):
 
-            result = run_business_visualizations(
+            result = get_session_cached_result(
+    'business',
+    build_cache_signature(
+        st.session_state.get("cleaned_dataset"),
+        st.session_state.get("model_results"),
+        st.session_state.get("selected_features")
+    ),
+    lambda: run_business_visualizations(
                 model_result["segmented_dataset"]
             )
+)
 
     except Exception as error:
 

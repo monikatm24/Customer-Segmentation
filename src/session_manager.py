@@ -1,14 +1,11 @@
 
+"""Centralized session management for SegmentIQ."""
+
 import streamlit as st
 
-from src.data_loader import (
-    DEFAULT_CLUSTERING_FEATURES
-)
+from src.data_loader import DEFAULT_CLUSTERING_FEATURES
+from src.performance_cache import clear_performance_cache
 
-
-# ========================================
-# Initialize application session
-# ========================================
 
 def initialize_session():
 
@@ -35,9 +32,23 @@ def initialize_session():
             st.session_state[key] = value
 
 
-# ========================================
-# Reset model state
-# ========================================
+def reset_dependent_state():
+    """Remove results dependent on the active model."""
+
+    clear_performance_cache()
+
+    prefixes = (
+        "prediction_",
+        "report_",
+        "seg_"
+    )
+
+    for key in list(st.session_state.keys()):
+
+        if key.startswith(prefixes):
+
+            st.session_state.pop(key, None)
+
 
 def reset_model_state():
 
@@ -47,10 +58,8 @@ def reset_model_state():
 
     st.session_state.segmented_dataset = None
 
+    reset_dependent_state()
 
-# ========================================
-# Reset EDA state
-# ========================================
 
 def reset_eda_state():
 
@@ -67,10 +76,6 @@ def reset_eda_state():
 
         st.session_state.pop(key, None)
 
-
-# ========================================
-# Save active dataset
-# ========================================
 
 def save_dataset(
     raw_df,
@@ -110,10 +115,6 @@ def save_dataset(
     reset_eda_state()
 
 
-# ========================================
-# Check dataset availability
-# ========================================
-
 def has_dataset():
 
     initialize_session()
@@ -122,10 +123,6 @@ def has_dataset():
         st.session_state.cleaned_dataset is not None
     )
 
-
-# ========================================
-# Clear active dataset
-# ========================================
 
 def clear_dataset():
 

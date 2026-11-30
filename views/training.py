@@ -59,6 +59,8 @@ from src.model_persistence import (
 
 from src.filters import get_dataset_signature
 
+from src.session_manager import reset_dependent_state
+
 
 # ========================================
 # Configuration
@@ -127,6 +129,8 @@ def store_training_results(result):
         result["segmented_dataset"]
         .copy(deep=True)
     )
+
+    reset_dependent_state()
 
 
 def get_current_model():

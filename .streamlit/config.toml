@@ -15,6 +15,9 @@ primaryColor = "#60A5FA"
 
 [server]
 headless = true
+maxUploadSize = 10
+enableXsrfProtection = true
+enableCORS = true
 
 [browser]
 gatherUsageStats = false

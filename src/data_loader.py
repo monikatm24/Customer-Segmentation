@@ -1,4 +1,5 @@
 
+import csv
 from pathlib import Path
 
 import pandas as pd
@@ -75,6 +76,51 @@ def standardize_columns(df):
 # Read CSV dataset
 # ========================================
 
+
+def validate_csv_headers(source):
+    """Reject duplicate or empty CSV column names."""
+
+    if hasattr(source, "read"):
+        source.seek(0)
+
+        try:
+            content = source.readline()
+
+            if isinstance(content, bytes):
+                content = content.decode("utf-8-sig")
+
+            header = next(csv.reader([content], strict=True), [])
+
+        finally:
+            source.seek(0)
+
+    else:
+        with open(
+            source,
+            encoding="utf-8-sig",
+            newline=""
+        ) as file:
+            header = next(csv.reader(file, strict=True), [])
+
+    columns = [
+        column.lstrip("\ufeff").strip()
+        for column in header
+    ]
+
+    if not columns:
+        raise DatasetLoadError("The CSV file is empty.")
+
+    if any(not column for column in columns):
+        raise DatasetLoadError(
+            "CSV contains empty column names."
+        )
+
+    if len(columns) != len(set(columns)):
+        raise DatasetLoadError(
+            "Duplicate column names found in CSV header."
+        )
+
+
 def load_csv(source):
     """Load a CSV file from a path or file-like object."""
 
@@ -82,6 +128,8 @@ def load_csv(source):
 
         if hasattr(source, "seek"):
             source.seek(0)
+
+        validate_csv_headers(source)
 
         df = pd.read_csv(
             source,
@@ -109,7 +157,7 @@ def load_csv(source):
             "The CSV file is empty."
         ) from error
 
-    except pd.errors.ParserError as error:
+    except (pd.errors.ParserError, csv.Error) as error:
 
         raise DatasetLoadError(
             "The CSV file has an invalid format."

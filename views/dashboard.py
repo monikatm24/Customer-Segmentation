@@ -24,6 +24,12 @@ from src.dashboard_visualizations import (
     export_dashboard_chart_html
 )
 
+from src.performance_cache import (
+    build_cache_signature,
+    get_session_cached_result
+)
+
+
 
 def render_metric_cards(cards):
     """Display dashboard KPI cards."""
@@ -498,11 +504,19 @@ def render():
 
     try:
 
-        result = run_dashboard_visualizations(
+        result = get_session_cached_result(
+    'dashboard',
+    build_cache_signature(
+        st.session_state.get("cleaned_dataset"),
+        st.session_state.get("model_results"),
+        st.session_state.get("selected_features")
+    ),
+    lambda: run_dashboard_visualizations(
             dataset,
             model_result,
             selected_features
         )
+)
 
     except Exception as error:
 
